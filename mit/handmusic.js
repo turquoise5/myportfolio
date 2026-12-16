@@ -62,6 +62,7 @@
       try { synth && synth.triggerRelease(); chordSynth && chordSynth.releaseAll(); } catch (e) {}
       [synth, chordSynth, ...fx].forEach((n) => { try { n && n.dispose(); } catch (e) {} });
       synth = chordSynth = null; fx = [];
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       stage.hidden = true; stopBtn.hidden = true; startBtn.hidden = false;
       status.textContent = "";
     }
@@ -100,7 +101,7 @@
       hands.onResults((res) => {
         if (!running) return;
         const w = canvas.width, h = canvas.height;
-        ctx.fillStyle = "#0d2238"; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "#040b18"; ctx.fillRect(0, 0, w, h);
         const lms = res.multiHandLandmarks || [];
         if (lms.length) playing = true;
         const gs = scale();
@@ -160,8 +161,8 @@
       });
 
       stage.hidden = false;
-      const rect = stage.getBoundingClientRect();
-      canvas.width = Math.round(rect.width); canvas.height = Math.round(rect.width * 0.62);
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = Math.round(rect.width); canvas.height = Math.round(rect.height);
       running = true;
       camera = new window.Camera(video, {
         onFrame: async () => { if (running) await hands.send({ image: video }); },

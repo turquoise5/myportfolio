@@ -1,4 +1,4 @@
-// Wind-blown sand ripples, after Werner (1995). Recoloured light blue and white.
+// Wind-blown sand ripples, after Werner (1995). Recoloured dark blue.
 // Ported from the main site's background.
 (function () {
   const host = document.getElementById("sand-container");
@@ -20,9 +20,9 @@
   const SHADOW_REACH = 6;
 
   // Colour ramp: shadow -> mid -> highlight.
-  const SHADOW = [92, 140, 186];
-  const MID = [170, 208, 236];
-  const LIGHT = [255, 255, 255];
+  const SHADOW = [4, 12, 30];
+  const MID = [14, 36, 72];
+  const LIGHT = [48, 92, 150];
 
   let W = 0, H = 0, cols = 0, rows = 0, h = null, img = null;
   const n = Math.hypot(0.55, 0.83), lx = -0.55 / n, ly = -0.83 / n;
@@ -92,12 +92,10 @@
   window.addEventListener("resize", reset);
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  // Animate only while the landing view is showing; content pages keep a still dune.
-  const onHome = () => document.body.dataset.route === "home";
   let last = 0;
   function frame(t) {
     requestAnimationFrame(frame);
-    if (document.hidden || !onHome() || t - last < 33) return;
+    if (document.hidden || t - last < 50) return;
     last = t;
     step(Math.floor(cols * rows * 0.3));
     draw();

@@ -3,363 +3,283 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light" />
-  <title>Jana · research, technology, art</title>
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta name="color-scheme" content="dark" />
+  <title>Jana</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #12304d;
-      --muted: #4d6a86;
-      --accent: #2c6aa6;
-      --line: #c9dff2;
-      --card: rgba(255, 255, 255, 0.78);
-      --soft: #eaf4fc;
-      --serif: "Instrument Serif", Georgia, serif;
+      --ink: #e8eef7;
+      --muted: #9fb3cc;
+      --faint: #6f86a3;
+      --accent: #9cc8f2;
+      --line: rgba(156, 200, 242, 0.22);
+      --card: rgba(8, 20, 42, 0.72);
+      --serif: "Newsreader", Georgia, serif;
       --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
-    body { margin: 0; background: #dcecf8; color: var(--ink); font: 17px/1.65 var(--sans); }
+    body { margin: 0; background: #06101f; color: var(--ink); font: 16px/1.6 var(--sans); }
     #sand-container { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-    main { position: relative; z-index: 1; min-height: 100vh; }
+    main { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 18vh 16px 64px; }
     a { color: var(--accent); }
-    a:hover { color: var(--ink); }
     [hidden] { display: none !important; }
 
-    /* ---------- landing ---------- */
-    .home { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
-    .hero {
-      text-align: center; max-width: 720px; padding: 36px 40px 30px;
-      background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-      border-radius: 28px; border: 1px solid rgba(255, 255, 255, 0.8);
+    /* ---------- unfolding text ---------- */
+    .lede {
+      max-width: 680px; margin: 0 auto;
+      font: 400 clamp(24px, 3.6vw, 32px)/1.5 var(--serif);
+      text-shadow: 0 1px 12px rgba(2, 8, 20, 0.9);
     }
-    .hero h1 { font: 400 clamp(64px, 14vw, 112px)/0.95 var(--serif); margin: 0 0 18px; letter-spacing: -0.01em; }
-    .byline { font: 400 clamp(24px, 4.6vw, 36px)/1.35 var(--serif); margin: 0; text-wrap: balance; }
-    .byline a {
-      color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px;
-      text-underline-offset: 6px; text-decoration-color: #6fa6d6; font-style: italic;
-      transition: color .2s, text-decoration-color .2s;
+    .unfold {
+      all: unset; cursor: pointer; color: var(--ink);
+      text-decoration: underline; text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em; text-decoration-color: var(--accent);
+      transition: color .2s;
     }
-    .byline a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-    .sub { margin: 20px auto 0; max-width: 520px; color: var(--muted); font-size: 15px; }
-    .contact { margin-top: 22px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; font-size: 14px; }
-    .contact a { color: var(--muted); text-decoration: none; }
-    .contact a:hover { color: var(--accent); }
+    .unfold:hover, .unfold:focus-visible { color: var(--accent); }
+    .unfold:focus-visible { outline: 1px dashed var(--accent); outline-offset: 3px; }
+    .unfold[aria-expanded="true"] { color: var(--accent); }
+    .unfold.spent { text-decoration: none; cursor: default; color: inherit; }
+    .reveal { animation: fade .6s ease both; }
+    @keyframes fade { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: none; } }
+    sup { line-height: 0; }
+    sup a { font: 500 0.5em/0 var(--sans); text-decoration: none; padding: 0 1px; vertical-align: super; }
 
-    /* ---------- section pages ---------- */
-    .page { max-width: 960px; margin: 0 auto; padding: 32px 16px 80px; }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
-    .nav .home-link { font: 400 28px/1 var(--serif); color: var(--ink); text-decoration: none; }
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .tabs a {
-      text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 500;
-      padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.7); border: 1px solid var(--line);
+    /* ---------- project grids ---------- */
+    .panel { margin-top: 56px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    .item {
+      background: var(--card); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px;
     }
-    .tabs a[aria-current="page"] { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .page-head { background: var(--card); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-      border-radius: 20px; padding: 22px 26px; margin-bottom: 22px; border: 1px solid rgba(255,255,255,.9); }
-    .page-head h2 { font: 400 clamp(40px, 8vw, 60px)/1 var(--serif); margin: 0 0 8px; }
-    .page-head p { margin: 0; color: var(--muted); max-width: 640px; }
-
-    .card {
-      background: var(--card); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 20px; padding: 24px 26px; margin-bottom: 20px;
-      box-shadow: 0 6px 24px rgba(30, 70, 110, 0.08);
-    }
-    .card.feature { padding: 28px; }
-    .kicker { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
-    .card h3 { font: 400 32px/1.1 var(--serif); margin: 0 0 10px; }
-    .card p { margin: 0 0 12px; }
-    .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-    .btn {
-      display: inline-block; text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 10px;
-      background: var(--ink); color: #fff; border: 1px solid var(--ink); cursor: pointer; font-family: var(--sans);
-    }
-    .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
-    .btn.ghost:hover { background: var(--soft); color: var(--ink); }
-    .btn[disabled] { opacity: .6; cursor: wait; }
-    .note { font-size: 14px; color: var(--muted); }
-
-    .frame { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fff; aspect-ratio: 16 / 10; margin-top: 8px; }
+    .item.wide { grid-column: span 2; }
+    .item.full { grid-column: 1 / -1; }
+    .item h3 { font: 500 21px/1.25 var(--serif); margin: 0; }
+    .item .meta { font-size: 13px; color: var(--faint); margin: 2px 0 10px; }
+    .item p { margin: 0; font-size: 14.5px; color: var(--muted); }
+    .item .links { margin-top: 12px; display: flex; gap: 14px; font-size: 14px; }
+    .item .links a { text-decoration: none; }
+    .item .links a:hover { text-decoration: underline; }
+    .frame { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; margin-bottom: 14px; border: 1px solid var(--line); }
     .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .frame.video { aspect-ratio: 16 / 9; background: #000; }
-    .frame.pdf { aspect-ratio: 4 / 5; max-height: 80vh; width: 100%; }
-    .browserbar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: var(--soft); border: 1px solid var(--line); border-bottom: 0; border-radius: 14px 14px 0 0; margin-top: 8px; font-size: 12px; color: var(--muted); }
-    .browserbar i { width: 10px; height: 10px; border-radius: 50%; background: #bcd6ec; display: inline-block; }
-    .browserbar span { margin-left: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .browserbar + .frame { margin-top: 0; border-radius: 0 0 14px 14px; }
-
-    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .grid2 > .card { margin-bottom: 0; }
-    @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } .hero { padding: 28px 22px; } .card { padding: 20px; } }
-
-    .placeholder { border: 2px dashed #9cc2e4; border-radius: 14px; background: rgba(234, 244, 252, 0.7);
-      color: var(--muted); font-size: 14px; display: grid; place-items: center; text-align: center; padding: 18px; }
+    .frame.site { aspect-ratio: 16 / 10; background: #fff; }
+    .mini { list-style: none; margin: 0; padding: 0; font-size: 14.5px; color: var(--muted); }
+    .mini li { padding: 6px 0; border-top: 1px solid var(--line); }
+    .mini li:first-child { border-top: 0; padding-top: 0; }
+    .mini b { color: var(--ink); font-weight: 500; }
+    @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .item.wide { grid-column: auto; } main { padding-top: 12vh; } }
 
     /* hand music */
-    .hm-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
-    .hm-controls label { font-size: 13px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
-    .hm-controls select { font: 14px var(--sans); padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
-    .hm-stage { position: relative; border-radius: 14px; overflow: hidden; background: #0d2238; }
-    .hm-stage canvas { display: block; width: 100%; height: auto; transform: scaleX(-1); }
-    .hm-stage video { position: absolute; right: 10px; bottom: 10px; width: 26%; border-radius: 8px; transform: scaleX(-1); opacity: .85; border: 1px solid rgba(255,255,255,.4); }
-    .legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; font-size: 14px; margin: 10px 0 0; padding: 0; list-style: none; }
-    .legend li::before { content: "• "; color: var(--accent); }
-    @media (max-width: 720px) { .legend { grid-template-columns: 1fr; } }
+    .hm-stage { position: relative; border-radius: 10px; overflow: hidden; background: #040b18; margin-bottom: 14px; border: 1px solid var(--line); aspect-ratio: 16 / 9; display: grid; place-items: center; }
+    .hm-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; transform: scaleX(-1); }
+    .hm-stage video { position: absolute; right: 8px; bottom: 8px; width: 24%; border-radius: 6px; transform: scaleX(-1); opacity: .8; }
+    .hm-start { all: unset; cursor: pointer; position: relative; z-index: 1; font: 500 14px var(--sans); color: var(--ink); border: 1px solid var(--accent); border-radius: 999px; padding: 8px 18px; }
+    .hm-start:hover { background: rgba(156, 200, 242, .12); }
+    .hm-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; font-size: 13px; color: var(--faint); }
+    .hm-bar select { font: 13px var(--sans); background: #0b1a33; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
+    .hm-bar button { all: unset; cursor: pointer; color: var(--accent); }
 
-    /* art */
-    .art-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    @media (max-width: 860px) { .art-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 520px) { .art-grid { grid-template-columns: 1fr; } .tile.link { aspect-ratio: auto; min-height: 170px; } }
-    .tile { border-radius: 16px; overflow: hidden; aspect-ratio: 1; position: relative; }
-    .tile.link { background: var(--card); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.9);
-      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; color: var(--ink);
-      transition: transform .2s, box-shadow .2s; }
-    .tile.link:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(30,70,110,.15); color: var(--ink); }
-    .tile.link .t { font: 400 28px/1.1 var(--serif); }
-    .tile.link .d { font-size: 14px; color: var(--muted); }
-    .tile.link .go { font-size: 13px; font-weight: 600; color: var(--accent); }
-    .tile.img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .tile.placeholder { aspect-ratio: 1; }
-
-    .story { max-width: 640px; margin: 0 auto; }
-    .story p { font: 400 20px/1.6 var(--serif); }
-
-    footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 40px; }
-    footer span { background: rgba(255,255,255,.7); padding: 6px 14px; border-radius: 999px; }
+    /* ---------- footnotes ---------- */
+    .notes { max-width: 680px; margin: 72px auto 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+    .notes ol { margin: 0; padding-left: 20px; }
+    .notes li { margin-bottom: 8px; }
+    .notes li:target { color: var(--ink); }
+    .notes .credit { margin-top: 12px; color: var(--faint); }
   </style>
 </head>
-<body data-route="home">
+<body>
   <div id="sand-container" aria-hidden="true"></div>
 
   <main>
-    <!-- ================= LANDING ================= -->
-    <section class="home" data-view="home">
-      <div class="hero">
-        <h1>Jana</h1>
-        <p class="byline">
-          does <a href="#/research">research</a>, builds <a href="#/technology">technology</a>, and makes <a href="#/art">art</a>.
-        </p>
-        <p class="sub">I study how AI changes the way people think and learn, and I build tools that make you do the thinking. CS at Carnegie Mellon University in Qatar.</p>
-        <div class="contact">
-          <a href="mailto:janahamdynagla@gmail.com">email</a>
-          <a href="https://github.com/turquoise5" target="_blank" rel="noopener">github</a>
-          <a href="https://www.linkedin.com/in/jana-ahmed-36ab33246/" target="_blank" rel="noopener">linkedin</a>
-          <a href="https://substack.com/@janasarhan" target="_blank" rel="noopener">substack</a>
-        </div>
+    <p class="lede">
+      Jana is an <button class="unfold" data-unfold="more" aria-expanded="false">artist</button><span data-part="more" hidden>. Well, sort of. To her, being an artist means having love be her fundamental orientation towards what she does<sup><a href="#fn1" id="r1">1</a></sup>. She builds <button class="unfold" data-panel="technology" aria-expanded="false">technology</button>, does <button class="unfold" data-panel="research" aria-expanded="false">research</button>, <button class="unfold" data-panel="writing" aria-expanded="false">writes</button>, designs, works with <button class="unfold" data-panel="community" aria-expanded="false">community</button>, and helps her sisters make a movie<sup><a href="#fn2" id="r2">2</a></sup>, among other things.</span><span data-part="dot">.</span>
+    </p>
+
+    <!-- ================= TECHNOLOGY ================= -->
+    <section class="panel" data-panel-body="technology" hidden>
+      <div class="grid">
+        <article class="item wide" id="handmusic">
+          <div class="hm-stage" data-hm-stage-wrap>
+            <canvas></canvas>
+            <video playsinline muted></video>
+            <button class="hm-start" data-hm-start>play with your hands ▸</button>
+          </div>
+          <div class="hm-bar" data-hm-stage hidden>
+            <select data-hm-key aria-label="Key">
+              <option value="0">C</option><option value="2">D</option><option value="4">E</option><option value="5">F</option>
+              <option value="7">G</option><option value="9">A</option><option value="11">B</option>
+            </select>
+            <select data-hm-mode aria-label="Mode">
+              <option value="ionian">major</option><option value="aeolian">minor</option><option value="dorian">dorian</option>
+              <option value="mixolydian">mixolydian</option><option value="blues">blues</option>
+            </select>
+            <select data-hm-wave aria-label="Sound">
+              <option value="sine">sine</option><option value="triangle">triangle</option><option value="square">square</option><option value="fatsawtooth">saw</option>
+            </select>
+            <button data-hm-stop hidden>stop</button>
+            <span data-hm-status aria-live="polite"></span>
+          </div>
+          <h3>Hand Music</h3>
+          <p class="meta">TartanHacks 2025 · 3rd place</p>
+          <p>Turns hand gestures into live music. Right hand plays melody and chords; left hand shapes volume and effects.</p>
+          <div class="links"><a href="https://github.com/ebeetles/handmusic" target="_blank" rel="noopener">code</a></div>
+        </article>
+
+        <article class="item">
+          <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/dRSSOe91qck" title="Embedded systems demo" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+          <h3>Embedded systems</h3>
+          <p class="meta">Raspberry Pi Pico · Rust · Fall 2025</p>
+          <p>Sensors, PWM control, async Rust and Wi-Fi-controlled devices, with custom PCBs and 3D-printed parts.</p>
+        </article>
+
+        <article class="item">
+          <h3>Software Engineering Intern</h3>
+          <p class="meta">GE Aerospace · Spring 2026</p>
+          <p>Took an internal AI engineering tool from prototype to production, used daily by 1000+ engineers. AWS Lambda backend, REST APIs, Vue.js frontend.</p>
+        </article>
+
+        <article class="item">
+          <h3>UBS</h3>
+        </article>
+
+        <article class="item">
+          <h3>Open Source Software Developer</h3>
+          <p class="meta">Eclipse Foundation · Summer 2025</p>
+          <p>Supply-chain security for Java: automated feeding Temurin JDK software bills of materials into DependencyTrack, and cut the pipeline's runtime by 95%.</p>
+        </article>
+
+        <article class="item full">
+          <h3 style="margin-bottom:10px">Other hackathons</h3>
+          <ul class="mini">
+            <li><b>#MyBodyMyPPE</b> · EDIE Makeathon, 1st place · body-measured, adjustable protective gear for women in heavy industry</li>
+            <li><b>Arabic Sign Language tool</b> · Fanar Hackathon, 3rd place · live translation between sign, text and speech</li>
+            <li><b>Route optimisation engine</b> · Snoonu Hackathon, 3rd place · cut total delivery distance by ~36%</li>
+            <li><b>Lifelines Hackathon</b> · 5th of 280 participants</li>
+          </ul>
+        </article>
       </div>
     </section>
 
-    <!-- shared nav, shown on section pages -->
-    <div class="page" data-view="section" hidden>
-      <nav class="nav">
-        <a class="home-link" href="#/">Jana</a>
-        <div class="tabs">
-          <a href="#/research" data-tab="research">research</a>
-          <a href="#/technology" data-tab="technology">technology</a>
-          <a href="#/art" data-tab="art">art</a>
-        </div>
-      </nav>
-
-      <!-- ================= RESEARCH ================= -->
-      <section data-section="research" hidden>
-        <header class="page-head">
-          <h2>Research</h2>
-          <p>Questions about what models know, what they hide, and what they assume about the people using them, plus some theory along the way.</p>
-        </header>
-
-        <article class="card feature">
-          <p class="kicker">AI &amp; people · in progress</p>
-          <h3>User models in language models</h3>
-          <p>What does a chatbot quietly assume about the person it is talking to, and how do those assumptions change what it says?</p>
-          <div class="placeholder" style="min-height:140px">Add a one-paragraph summary, a figure, and a link to the paper or write-up here.</div>
-        </article>
-
-        <article class="card">
-          <p class="kicker">AI safety · write-up</p>
-          <h3>Chain-of-thought monitoring and reward hacking</h3>
-          <p>Can you catch a model gaming its reward by reading its written-out reasoning (its "chain of thought")? I tested how often monitors catch reward hacking that the model came up with on its own, rather than hacking it was told to do.</p>
-          <div class="links"><a class="btn" href="../research/cot-monitoring/">Read the write-up</a></div>
-        </article>
-
-        <article class="card">
-          <p class="kicker">Theory of computation · SURA, CMU-Q</p>
-          <h3>Few-reversal vs. sweeping two-way automata</h3>
-          <p>I proved that small few-reversal two-way nondeterministic finite automata (2NFAs) are exponentially more succinct than sweeping 2NFAs. This is a step toward the 2D vs. 2N open problem, a finite-automata analogue of P vs. NP. Supervised by Prof. Christos Kapoutsis.</p>
-          <div class="frame pdf"><iframe src="../pdfs/automata_research.pdf#view=FitH" title="Finite automata paper" loading="lazy"></iframe></div>
-          <div class="links"><a class="btn ghost" href="../pdfs/automata_research.pdf" target="_blank" rel="noopener">Open the PDF</a></div>
-        </article>
-
-        <article class="card">
-          <p class="kicker">Interpretability · QCRI</p>
-          <h3>Where knowledge lives in a language model</h3>
-          <p>At the Qatar Computing Research Institute, I studied model-editing methods (ROME, causal tracing, LEME): techniques that locate a specific fact inside a model's weights and rewrite it.</p>
+    <!-- ================= RESEARCH ================= -->
+    <section class="panel" data-panel-body="research" hidden>
+      <div class="grid">
+        <article class="item wide">
+          <div class="frame site"><iframe src="https://com-web-teal.vercel.app/" title="ComWeb" loading="lazy"></iframe></div>
+          <h3>ComWeb</h3>
+          <p class="meta">Carnegie Mellon University in Qatar · 2025</p>
+          <p>A map of complexity classes, problems and machine models that infers unstated relationships from known ones.</p>
           <div class="links">
-            <a class="btn ghost" href="../pdfs/model_editing_poster.pdf" target="_blank" rel="noopener">Model-editing poster</a>
-            <a class="btn ghost" href="../pdfs/qcri_poster.pdf" target="_blank" rel="noopener">QCRI poster</a>
-          </div>
-        </article>
-      </section>
-
-      <!-- ================= TECHNOLOGY ================= -->
-      <section data-section="technology" hidden>
-        <header class="page-head">
-          <h2>Technology</h2>
-          <p>Things I've built: a tutor that refuses to give you the answer, an instrument you play with your hands, embedded hardware, and a map of complexity theory.</p>
-        </header>
-
-        <article class="card feature">
-          <p class="kicker">Learning · AI tutor</p>
-          <h3>Socrates</h3>
-          <p>An AI tutor that makes learning harder on purpose. Instead of handing over answers, it asks questions, adds deliberate friction, and makes you do the reasoning yourself, because the struggle is where the learning happens.</p>
-          <div class="browserbar"><i></i><i></i><i></i><span>socrates-w64u.onrender.com</span></div>
-          <div class="frame"><iframe src="https://socrates-w64u.onrender.com/" title="Socrates demo" loading="lazy"></iframe></div>
-          <p class="note" style="margin-top:10px">Passcode: <strong>2222</strong>. The free server sleeps when idle, so the first load can take up to a minute.</p>
-          <div class="links"><a class="btn" href="https://socrates-w64u.onrender.com/" target="_blank" rel="noopener">Open Socrates</a></div>
-        </article>
-
-        <article class="card feature" id="handmusic">
-          <p class="kicker">Music · computer vision · 3rd place, TartanHacks</p>
-          <h3>Hand Music</h3>
-          <p>An instrument you play with your hands, in the air. A hand tracker reads both hands from your webcam: your right hand plays the melody and chords, and your left hand shapes the sound. Try it below. It runs entirely in your browser, and no video leaves your computer.</p>
-          <div class="hm-controls">
-            <button class="btn" data-hm-start>▶ Start playing</button>
-            <button class="btn ghost" data-hm-stop hidden>■ Stop</button>
-            <label>Key
-              <select data-hm-key>
-                <option value="0">C</option><option value="1">D♭</option><option value="2">D</option><option value="3">E♭</option>
-                <option value="4">E</option><option value="5">F</option><option value="6">G♭</option><option value="7">G</option>
-                <option value="8">A♭</option><option value="9">A</option><option value="10">B♭</option><option value="11">B</option>
-              </select>
-            </label>
-            <label>Mode
-              <select data-hm-mode>
-                <option value="ionian">Ionian (major)</option><option value="dorian">Dorian</option><option value="phrygian">Phrygian</option>
-                <option value="lydian">Lydian</option><option value="mixolydian">Mixolydian</option><option value="aeolian">Aeolian (minor)</option>
-                <option value="locrian">Locrian</option><option value="blues">Blues</option>
-              </select>
-            </label>
-            <label>Sound
-              <select data-hm-wave>
-                <option value="sine">Sine</option><option value="triangle">Triangle</option><option value="square">Square</option>
-                <option value="sawtooth">Sawtooth</option><option value="fmsine">FM sine</option><option value="amsine">AM sine</option>
-                <option value="fatsawtooth">Fat sawtooth</option>
-              </select>
-            </label>
-            <span class="note" data-hm-status aria-live="polite"></span>
-          </div>
-          <div class="hm-stage" data-hm-stage hidden>
-            <canvas></canvas>
-            <video playsinline muted></video>
-          </div>
-          <ul class="legend">
-            <li><strong>Right hand height:</strong> pitch</li>
-            <li><strong>Right hand left/right:</strong> stereo pan</li>
-            <li><strong>Point your index finger:</strong> chromatic notes</li>
-            <li><strong>Open your hand:</strong> chords</li>
-            <li><strong>Rotate your left hand:</strong> volume</li>
-            <li><strong>Left-hand pinches:</strong> wah, tremolo, distortion</li>
-          </ul>
-          <div class="links">
-            <a class="btn ghost" href="https://github.com/ebeetles/handmusic" target="_blank" rel="noopener">Source code</a>
+            <a href="https://com-web-teal.vercel.app/" target="_blank" rel="noopener">open</a>
+            <a href="https://github.com/turquoise5/ComWeb" target="_blank" rel="noopener">code</a>
           </div>
         </article>
 
-        <div class="grid2">
-          <article class="card">
-            <p class="kicker">Hardware · Rust</p>
-            <h3>Embedded systems on the Raspberry Pi Pico</h3>
-            <p>Sensor interfacing, PWM (pulse-width modulation) motor and light control, async Rust, and devices controlled over Wi-Fi, with custom PCBs and 3D-printed parts.</p>
-            <div class="frame video"><iframe src="https://www.youtube-nocookie.com/embed/dRSSOe91qck" title="Embedded systems demo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-          </article>
-
-          <article class="card">
-            <p class="kicker">Theory · web platform</p>
-            <h3>ComWeb</h3>
-            <p>A searchable map of complexity classes, problems, and machine models. Ask whether a problem belongs to a class, and it infers the answer from the known facts by following chains of inclusions (transitive closure).</p>
-            <div class="frame"><iframe src="https://com-web-teal.vercel.app/" title="ComWeb demo" loading="lazy"></iframe></div>
-            <div class="links">
-              <a class="btn" href="https://com-web-teal.vercel.app/" target="_blank" rel="noopener">Open ComWeb</a>
-              <a class="btn ghost" href="https://github.com/turquoise5/ComWeb" target="_blank" rel="noopener">Source code</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- ================= ART ================= -->
-      <section data-section="art" hidden>
-        <header class="page-head">
-          <h2>Art</h2>
-          <p>Fiction, essays, and collages.</p>
-        </header>
-
-        <div class="art-grid">
-          <a class="tile link" href="#/art/story">
-            <span class="d">Fiction</span>
-            <span class="t">Story title</span>
-            <span class="go">Read →</span>
-          </a>
-          <div class="tile placeholder">Collage 1<br />(add image)</div>
-          <a class="tile link" href="https://substack.com/@janasarhan" target="_blank" rel="noopener">
-            <span class="d">Essays</span>
-            <span class="t">Writing on Substack</span>
-            <span class="go">Read →</span>
-          </a>
-          <div class="tile placeholder">Collage 2<br />(add image)</div>
-          <a class="tile link" href="https://www.goodreads.com/user/show/102445452-jana" target="_blank" rel="noopener">
-            <span class="d">Reading</span>
-            <span class="t">What I'm reading</span>
-            <span class="go">Goodreads →</span>
-          </a>
-          <div class="tile placeholder">Collage 3<br />(add image)</div>
-        </div>
-      </section>
-
-      <!-- ================= STORY ================= -->
-      <section data-section="story" hidden>
-        <article class="card story">
-          <p class="kicker">Fiction</p>
-          <h3>Story title</h3>
-          <p>Your story goes here.</p>
-          <div class="links"><a class="btn ghost" href="#/art">← Back to art</a></div>
+        <article class="item">
+          <h3>AI Research Intern</h3>
+          <p class="meta">Qatar Computing Research Institute (QCRI) · Summer 2025</p>
+          <p>Multi-agent LLM and retrieval pipelines, and model-editing methods (ROME, causal tracing, LEME) for locating where a model stores a fact.</p>
+          <div class="links"><a href="pdfs/model_editing_poster.pdf" target="_blank" rel="noopener">poster</a></div>
         </article>
-      </section>
 
-      <footer><span>made on a cold winter day</span></footer>
-    </div>
+        <article class="item">
+          <h3>Summer Undergraduate Research Apprenticeship</h3>
+          <p class="meta">Carnegie Mellon University · Summer 2024</p>
+          <p>Proved an exponential gap between few-reversal and sweeping two-way nondeterministic finite automata, with Prof. Christos Kapoutsis.</p>
+          <div class="links"><a href="pdfs/automata_research.pdf" target="_blank" rel="noopener">paper</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= WRITING ================= -->
+    <section class="panel" data-panel-body="writing" hidden>
+      <div class="grid">
+        <a class="item" href="https://substack.com/@janasarhan" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+          <h3>Substack</h3>
+          <p class="meta">essays and fiction</p>
+          <p style="color:var(--accent)">read →</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= COMMUNITY ================= -->
+    <section class="panel" data-panel-body="community" hidden>
+      <div class="grid">
+        <article class="item wide">
+          <h3>Teaching Assistant</h3>
+          <p class="meta">Carnegie Mellon University in Qatar · 2023 – 2026</p>
+          <p>Supported students in Intro to CS, Imperative Computation, Linear Algebra, Functional Programming, and Algorithm Design &amp; Analysis, plus workshops for high school students. Held office hours and recitations, graded work, and organized course logistics.</p>
+        </article>
+        <article class="item">
+          <h3>Director of Communications</h3>
+          <p class="meta">CMU-Q Student Government</p>
+          <p>Leading communications strategy, outreach, and engagement across student-led activities.</p>
+        </article>
+        <article class="item">
+          <h3>Founder, Board Game Club</h3>
+          <p class="meta">CMU-Q</p>
+          <p>Started and grew a community for strategy and tabletop gaming: weekly sessions, tournaments, and collaborative events.</p>
+        </article>
+        <article class="item">
+          <h3>Member, STUCO Committee</h3>
+          <p class="meta">CMU-Q</p>
+          <p>Helping guide and quality-check student-taught courses, from lesson plans to logistics.</p>
+        </article>
+        <article class="item">
+          <h3>Orientation Counselor (×2)</h3>
+          <p class="meta">CMU-Q</p>
+          <p>Guided first-year students through their first week at CMU-Q.</p>
+        </article>
+      </div>
+    </section>
+
+    <aside class="notes" data-part="notes" hidden>
+      <ol>
+        <li id="fn1">"There were really only two basic, fundamental orientations a person could have toward the world, (1) love and (2) fear, and they couldn't coexist." David Foster Wallace, <i>Good Old Neon</i>. <a href="#r1" aria-label="Back">↩</a></li>
+        <li id="fn2">Among other things. This is just what she was doing before sitting down to write this. <a href="#r2" aria-label="Back">↩</a></li>
+      </ol>
+      <p class="credit">* The format of this page is inspired by <a href="https://daviddemitriafrica.github.io/" target="_blank" rel="noopener">David Africa's website</a>.</p>
+    </aside>
   </main>
 
   <script src="sand.js"></script>
   <script src="handmusic.js"></script>
   <script>
     (function () {
-      const home = document.querySelector('[data-view="home"]');
-      const sectionView = document.querySelector('[data-view="section"]');
-      const sections = document.querySelectorAll("[data-section]");
-      const tabs = document.querySelectorAll("[data-tab]");
-      const stopHandMusic = window.mountHandMusic(document.getElementById("handmusic"));
+      const $ = (s) => document.querySelector(s);
+      const stopHM = window.mountHandMusic($("#handmusic"));
 
-      function route() {
-        const path = (location.hash || "").replace(/^#\/?/, "");
-        const name = path === "art/story" ? "story" : path;
-        const valid = ["research", "technology", "art", "story"].includes(name);
-        document.body.dataset.route = valid ? name : "home";
-        home.hidden = valid;
-        sectionView.hidden = !valid;
-        sections.forEach((s) => (s.hidden = s.dataset.section !== name));
-        tabs.forEach((t) => {
-          const on = t.dataset.tab === name || (name === "story" && t.dataset.tab === "art");
-          on ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current");
+      // First click: unfold the sentence.
+      const artist = $('[data-unfold="more"]');
+      artist.addEventListener("click", () => {
+        if (artist.classList.contains("spent")) return;
+        artist.setAttribute("aria-expanded", "true");
+        artist.classList.add("spent");
+        artist.tabIndex = -1;
+        $('[data-part="dot"]').hidden = true;
+        for (const el of [$('[data-part="more"]'), $('[data-part="notes"]')]) {
+          el.hidden = false; el.classList.add("reveal");
+        }
+        $('[data-panel="technology"]').focus();
+      });
+
+      // Later clicks: open one grid at a time below the text.
+      const triggers = document.querySelectorAll("[data-panel]");
+      triggers.forEach((btn) => btn.addEventListener("click", () => {
+        const name = btn.dataset.panel;
+        const opening = btn.getAttribute("aria-expanded") !== "true";
+        triggers.forEach((b) => b.setAttribute("aria-expanded", String(opening && b === btn)));
+        document.querySelectorAll("[data-panel-body]").forEach((p) => {
+          const show = opening && p.dataset.panelBody === name;
+          p.hidden = !show;
+          if (show) { p.classList.remove("reveal"); void p.offsetWidth; p.classList.add("reveal"); }
         });
-        if (name !== "technology") stopHandMusic();
-        window.scrollTo(0, 0);
-      }
-      window.addEventListener("hashchange", route);
-      route();
+        if (!(opening && name === "technology")) stopHM();
+        if (opening) $(`[data-panel-body="${name}"]`).scrollIntoView({ behavior: "smooth", block: "start" });
+      }));
     })();
   </script>
 </body>
